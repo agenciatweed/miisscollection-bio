@@ -27,6 +27,8 @@
       --ink: #000;
       --strip: 30vw;          /* largura da faixa de fotos (fade de 20vw a 30vw) */
       --fade-start: 66.667%;  /* 20vw dentro de uma faixa de 30vw */
+      --pan-from: -20%;       /* posição inicial da foto (mais negativo = começa mais à esquerda) */
+      --pan-to: -42%;         /* posição final da foto */
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -69,11 +71,11 @@
       height: 100%;
       width: auto;
       /* em telas largas a foto precisa ser mais larga que a faixa para poder deslizar */
-      min-width: calc(var(--strip) * 1.5);
+      min-width: calc(var(--strip) * 1.8);
       object-fit: cover;
       object-position: 50% 15%;
       opacity: 0;
-      transform: translate3d(-12%, 0, 0);
+      transform: translate3d(var(--pan-from), 0, 0);
       will-change: transform, opacity;
       user-select: none;
     }
@@ -85,8 +87,8 @@
     }
 
     @keyframes pan {
-      from { transform: translate3d(-12%, 0, 0); }
-      to   { transform: translate3d(-30%, 0, 0); }
+      from { transform: translate3d(var(--pan-from), 0, 0); }
+      to   { transform: translate3d(var(--pan-to), 0, 0); }
     }
 
     @keyframes fade-in {
